@@ -2,6 +2,7 @@ import jwt from 'jsonwebtoken';
 import { UserRepository } from '../repositories/user.repository';
 import { IUser, UserRole } from '../interfaces/user.interface';
 import { AppError } from '../utils/AppError';
+import mongoose from 'mongoose';
 
 export class AuthService {
     private userRepository: UserRepository;
@@ -12,7 +13,7 @@ export class AuthService {
 
     private signToken(id: string): string {
         return jwt.sign({ id }, process.env.JWT_SECRET!, {
-            expiresIn: process.env.JWT_EXPIRES_IN,
+            expiresIn: process.env.JWT_EXPIRES_IN as string,
         });
     }
 
@@ -24,7 +25,7 @@ export class AuthService {
         }
 
         const user = await this.userRepository.create(data);
-        const token = this.signToken(user._id as string);
+        const token = this.signToken((user._id as mongoose.Types.ObjectId).toString());
 
         return { user, token };
     }
@@ -36,7 +37,7 @@ export class AuthService {
             throw new AppError('Incorrect email or password', 401);
         }
 
-        const token = this.signToken(user._id as string);
+        const token = this.signToken((user._id as mongoose.Types.ObjectId).toString());
         return { user, token };
     }
 }
