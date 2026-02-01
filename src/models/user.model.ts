@@ -12,7 +12,7 @@ const UserSchema: Schema = new Schema(
     { timestamps: true }
 );
 
-UserSchema.pre('save', async function (next) {
+UserSchema.pre('save', async function (next: (err?: mongoose.CallbackError) => void) {
     const user = this as unknown as IUser;
     if (!user.isModified('password')) return next();
     user.password = await bcrypt.hash(user.password!, 12);
