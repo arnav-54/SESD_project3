@@ -1,4 +1,4 @@
-import { Requeest, Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { AnyZodObject, ZodError } from 'zod';
 import { AppError } from '../utils/AppError';
 
