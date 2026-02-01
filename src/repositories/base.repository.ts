@@ -12,7 +12,7 @@ export abstract class BaseRepository<T extends Document> implements IBaseReposit
         return await this.model.findById(id);
     }
 
-    async findAll(filter: FilterQuery<T> = {}, options: QueryOptions = {}): Promise<T[]> {
+    async findAll(filter: any = {}, options: QueryOptions = {}): Promise<T[]> {
         return await this.model.find(filter, null, options);
     }
 
