@@ -13,7 +13,7 @@ const UserSchema: Schema = new Schema(
 );
 
 UserSchema.pre('save', async function (next) {
-    const user = this as IUser;
+    const user = this as unknown as IUser;
     if (!user.isModified('password')) return next();
     user.password = await bcrypt.hash(user.password!, 12);
     next();

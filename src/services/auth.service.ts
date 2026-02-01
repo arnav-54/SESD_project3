@@ -13,7 +13,7 @@ export class AuthService {
 
     private signToken(id: string): string {
         return jwt.sign({ id }, process.env.JWT_SECRET!, {
-            expiresIn: process.env.JWT_EXPIRES_IN as string,
+            expiresIn: process.env.JWT_EXPIRES_IN as any,
         });
     }
 
