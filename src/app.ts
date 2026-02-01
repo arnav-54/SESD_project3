@@ -4,11 +4,10 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { globalErrorHandler } from './middleware/error.middleware';
 import { AppError } from './utils/AppError';
-
-// Import Routes
-// (will add later)
+import routes from './routes';
 
 const app: Application = express();
+
 
 // Middleware
 app.use(helmet());
@@ -23,7 +22,7 @@ app.get('/health', (req: Request, res: Response) => {
 });
 
 // Routes
-// app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1', routes);
 
 
 // 404 Handler
