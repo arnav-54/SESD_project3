@@ -28,7 +28,7 @@ export class CompanyController {
     });
 
     getOne = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-        const company = await this.companyService.findById(req.params.id);
+        const company = await this.companyService.findById(req.params.id as string);
         res.status(200).json({
             status: 'success',
             data: { company },
@@ -36,7 +36,7 @@ export class CompanyController {
     });
 
     update = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-        const company = await this.companyService.update(req.params.id, req.body, (req.user!._id as mongoose.Types.ObjectId).toString());
+        const company = await this.companyService.update(req.params.id as string, req.body, (req.user!._id as mongoose.Types.ObjectId).toString());
         res.status(200).json({
             status: 'success',
             data: { company },
@@ -44,7 +44,7 @@ export class CompanyController {
     });
 
     delete = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-        await this.companyService.delete(req.params.id, (req.user!._id as mongoose.Types.ObjectId).toString());
+        await this.companyService.delete(req.params.id as string, (req.user!._id as mongoose.Types.ObjectId).toString());
         res.status(204).json({
             status: 'success',
             data: null,
