@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
-import { AnyZodObject, ZodError } from 'zod';
+import { Schema, ZodError } from 'zod';
 import { AppError } from '../utils/AppError';
 
-export const validate = (schema: AnyZodObject) => (req: Request, res: Response, next: NextFunction) => {
+export const validate = (schema: Schema) => (req: Request, res: Response, next: NextFunction) => {
     try {
         schema.parse({
             body: req.body,
@@ -12,7 +12,7 @@ export const validate = (schema: AnyZodObject) => (req: Request, res: Response, 
         next();
     } catch (error) {
         if (error instanceof ZodError) {
-            const messages = error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join(', ');
+            const messages = error.errors.map((e: any) => `${e.path.join('.')}: ${e.message}`).join(', ');
             return next(new AppError(`Validation Error: ${messages}`, 400));
         }
         next(error);
