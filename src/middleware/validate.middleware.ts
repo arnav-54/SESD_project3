@@ -12,7 +12,7 @@ export const validate = (schema: Schema) => (req: Request, res: Response, next: 
         next();
     } catch (error) {
         if (error instanceof ZodError) {
-            const messages = error.errors.map((e: any) => `${e.path.join('.')}: ${e.message}`).join(', ');
+            const messages = (error as ZodError).errors.map((e: any) => `${e.path.join('.')}: ${e.message}`).join(', ');
             return next(new AppError(`Validation Error: ${messages}`, 400));
         }
         next(error);

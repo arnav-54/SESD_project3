@@ -12,9 +12,10 @@ const UserSchema: Schema = new Schema(
     { timestamps: true }
 );
 
-UserSchema.pre<IUser>('save', async function (next) {
-    if (!this.isModified('password')) return next();
-    this.password = await bcrypt.hash(this.password!, 12);
+UserSchema.pre('save', async function (next) {
+    const user = this as IUser;
+    if (!user.isModified('password')) return next();
+    user.password = await bcrypt.hash(user.password!, 12);
     next();
 });
 
