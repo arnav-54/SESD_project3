@@ -1,4 +1,4 @@
-import mongoose, { Model, Document, QueryOptions, FilterQuery } from 'mongoose';
+import mongoose, { Model, Document, QueryOptions } from 'mongoose';
 import { IBaseRepository } from '../interfaces/base.repository.interface';
 
 export abstract class BaseRepository<T extends Document> implements IBaseRepository<T> {
